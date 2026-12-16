@@ -37,9 +37,14 @@ with the trained Judge.
 
 ## Provenance
 
-- Training data: 873 multiple-choice comparisons over figure candidates
-  (749 positive, 124 negative). The corpus is not distributed with this
-  repository.
-- The held-out manifest used for the internal check is not redistributed.
-- Step: 3174. `training_state.json` records the step, epoch and reference key
-  (`sft-no-reference`).
+Stage 1 used **6,543 figure pairs** across **13,174 training records**.
+Each record asks which figure is worse and what defect it exhibits. A pair
+can appear in multiple records, including with the figures in reversed order.
+
+The initial run processed 10,000 records. Training resumed from that checkpoint
+for the remaining 3,174 records. The name `step-003174` reflects the counter
+for the resumed run, as recorded in `training_state.json`.
+
+The earlier counts in this section described a separate historical dataset.
+This correction changes only the documentation. The adapter weights are unchanged.
+The training corpus and held-out evaluation manifest are not distributed here.
